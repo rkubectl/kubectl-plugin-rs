@@ -1,0 +1,20 @@
+[package]
+name = "kubectl-plugin-version"
+description = "KubectlPluginVersion extension trait"
+
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+
+[dependencies]
+k8s-openapi.workspace = true
+kube-client = "5.3"
+
+
+[lints]
+workspace = true

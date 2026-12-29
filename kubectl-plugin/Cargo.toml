@@ -1,0 +1,24 @@
+[package]
+name = "kubectl-plugin"
+description = "Kube API client helper"
+
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+
+[dependencies]
+clap.workspace = true
+http.workspace = true
+kube-client.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true
+tracing.workspace = true
+
+
+[lints]
+workspace = true
