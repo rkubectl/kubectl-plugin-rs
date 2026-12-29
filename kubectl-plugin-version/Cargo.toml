@@ -11,6 +11,11 @@ repository.workspace = true
 readme.workspace = true
 
 
+[package.metadata.docs.rs]
+all-features = true
+cargo-args = ["--config", 'env.K8S_OPENAPI_ENABLED_VERSION="1.37"']
+
+
 [dependencies]
 k8s-openapi.workspace = true
 kube-client = "5.3"
