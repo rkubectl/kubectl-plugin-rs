@@ -8,7 +8,7 @@ version = "0.0.2"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
-keywords = ["k8s", "kubernetes", "kubectl", "cli", "tool", "plugin"]
+keywords = ["k8s", "kubernetes", "kubectl", "cli", "plugin"]
 repository = "https://github.com/rkubectl/kubectl-plugin-rs"
 readme = "README.md"
 
