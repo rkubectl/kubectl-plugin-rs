@@ -17,12 +17,17 @@ cargo-args = ["--config", 'env.K8S_OPENAPI_ENABLED_VERSION="1.37"']
 
 
 [dependencies]
+camino = { workspace = true, optional = true }
 clap.workspace = true
 http.workspace = true
 kube-client.workspace = true
 serde.workspace = true
 serde-saphyr.workspace = true
 tracing.workspace = true
+
+
+[features]
+camino = ["dep:camino"]
 
 
 [lints]

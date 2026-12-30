@@ -1,6 +1,5 @@
 use std::env;
 use std::fmt;
-use std::path::PathBuf;
 
 use kube_client as kclient;
 use serde_saphyr as yaml;
@@ -11,6 +10,12 @@ use tracing::info;
 pub use namespace::Namespace;
 pub use options::KubeConfigOptions;
 pub use options::KubeapiOptions;
+
+#[cfg(feature = "camino")]
+type KubePathBuf = camino::Utf8PathBuf;
+
+#[cfg(not(feature = "camino"))]
+type KubePathBuf = std::path::PathBuf;
 
 mod kubeconfig;
 mod namespace;

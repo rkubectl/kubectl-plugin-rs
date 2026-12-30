@@ -9,7 +9,7 @@ use super::*;
 
 impl Kubeapi {
     /// Returns the path to the cache file based on the current kubeconfig context.
-    pub fn cache_path(&self) -> Result<PathBuf, KubeconfigError> {
+    pub fn cache_path(&self) -> Result<KubePathBuf, KubeconfigError> {
         let host = self
             .config
             .cluster_url
