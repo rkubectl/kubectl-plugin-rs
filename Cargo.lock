@@ -627,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "kubectl-plugin"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "camino",
  "clap",
@@ -640,7 +640,7 @@ dependencies = [
 
 [[package]]
 name = "kubectl-plugin-cache"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "indexmap",
  "kubectl-plugin",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "kubectl-plugin-ext"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "k8s-openapi",
  "kube-client",
@@ -661,7 +661,7 @@ dependencies = [
 
 [[package]]
 name = "kubectl-plugin-version"
-version = "0.0.5"
+version = "0.0.6"
 dependencies = [
  "k8s-openapi",
  "kube-client",
