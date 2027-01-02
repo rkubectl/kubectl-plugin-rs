@@ -1,0 +1,29 @@
+[package]
+name = "kubectl-plugin-cache"
+description = "Kubectl API Cache helpers"
+
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+keywords.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+cargo-args = ["--config", 'env.K8S_OPENAPI_ENABLED_VERSION="1.37"']
+
+
+[dependencies]
+indexmap.workspace = true
+tracing.workspace = true
+
+kubectl-plugin.workspace = true
+kubectl-plugin-ext.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+
+[lints]
+workspace = true
