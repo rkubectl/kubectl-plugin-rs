@@ -4,7 +4,7 @@ resolver = "3"
 
 
 [workspace.package]
-version = "0.0.4"
+version = "0.0.5"
 edition = "2024"
 rust-version = "1.95"
 license = "Apache-2.0"
@@ -23,7 +23,7 @@ serde = { version = "1.0", features = ["derive"] }
 serde-saphyr = "3.2"
 tracing = "0.1"
 
-kubectl-plugin = { path = "./kubectl-plugin" }
+kubectl-plugin = { path = "./kubectl-plugin", version = "0.0.5" }
 
 
 [workspace.lints.clippy]
