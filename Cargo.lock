@@ -617,6 +617,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "kubectl-plugin-ext"
+version = "0.0.3"
+dependencies = [
+ "k8s-openapi",
+ "kube-client",
+ "kubectl-plugin",
+]
+
+[[package]]
 name = "kubectl-plugin-version"
 version = "0.0.3"
 dependencies = [

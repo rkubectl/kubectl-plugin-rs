@@ -1,5 +1,5 @@
 [workspace]
-members = ["kubectl-plugin", "kubectl-plugin-version"]
+members = ["kubectl-plugin", "kubectl-plugin-ext", "kubectl-plugin-version"]
 resolver = "3"
 
 
@@ -22,6 +22,8 @@ kube-client = "5.3"
 serde = { version = "1.0", features = ["derive"] }
 serde-saphyr = "3.2"
 tracing = "0.1"
+
+kubectl-plugin = { path = "./kubectl-plugin" }
 
 
 [workspace.lints.clippy]
