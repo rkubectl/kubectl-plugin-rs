@@ -1,7 +1,7 @@
 use super::*;
 
 #[derive(Clone, Debug, Default, clap::Args)]
-pub struct KubeapiOptions {
+pub struct KubectlOptions {
     /// Default cache directory
     #[arg(long, global = true)]
     pub cache_dir: Option<KubePathBuf>,
@@ -19,7 +19,7 @@ pub struct KubeapiOptions {
     pub as_uid: Option<String>,
 }
 
-impl KubeapiOptions {
+impl KubectlOptions {
     pub fn cache_dir(&self) -> KubePathBuf {
         self.cache_dir
             .clone()

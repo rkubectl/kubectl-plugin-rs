@@ -7,7 +7,7 @@ use kclient::config::NamedContext;
 
 use super::*;
 
-impl Kubeapi {
+impl Kubectl {
     /// Returns the path to the cache file based on the current kubeconfig context.
     pub fn cache_path(&self) -> Result<KubePathBuf, KubeconfigError> {
         let host = self

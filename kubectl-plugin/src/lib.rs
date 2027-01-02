@@ -9,7 +9,7 @@ use tracing::info;
 
 pub use namespace::Namespace;
 pub use options::KubeConfigOptions;
-pub use options::KubeapiOptions;
+pub use options::KubectlOptions;
 
 #[cfg(feature = "camino")]
 type KubePathBuf = camino::Utf8PathBuf;
@@ -23,19 +23,20 @@ mod options;
 
 /// Kubeapi is a higher-level Kubernetes API client that provides additional features
 /// such as caching, namespace management, and easier access to common Kubernetes resources.
-#[derive(Clone, Debug)]
-pub struct Kubeapi {
+#[derive(Clone)]
+pub struct Kubectl {
+    client: kclient::Client,
     config: kclient::Config,
     kubeconfig: kclient::config::Kubeconfig,
     namespace: Namespace,
-    options: KubeapiOptions,
+    options: KubectlOptions,
     debug: bool,
 }
 
-impl Kubeapi {
+impl Kubectl {
     pub async fn new(
         config: &KubeConfigOptions,
-        options: &KubeapiOptions,
+        options: &KubectlOptions,
         debug: bool,
     ) -> kclient::Result<Self> {
         let config_options = config.kube_config_options();
@@ -45,8 +46,10 @@ impl Kubeapi {
         let (config, kubeconfig) = Self::kubeconfig(config_options, debug)
             .await
             .inspect_err(|err| error!(%err, "from_kubeconfig"))?;
+        let client = kclient::Client::try_from(config.clone())?;
 
         Ok(Self {
+            client,
             config,
             kubeconfig,
             namespace,
@@ -59,17 +62,20 @@ impl Kubeapi {
     /// This is useful for development and testing purposes.
     /// It assumes the cluster is accessible at `http://localhost:6443`.
     /// Note: This instance does not load any kubeconfig file and uses default settings.
-    pub fn local() -> Self {
+    pub fn local() -> kclient::Result<Self> {
         let cluster_url = http::Uri::from_static("http://localhost:6443");
         let config = kclient::Config::new(cluster_url);
-        Self {
+        let client = kclient::Client::try_from(config.clone())?;
+
+        Ok(Self {
+            client,
             config,
             kubeconfig: default(),
             // cache: default(),
             namespace: default(),
             debug: default(),
             options: default(),
-        }
+        })
     }
 
     pub fn cluster_url(&self) -> String {
@@ -83,9 +89,8 @@ impl Kubeapi {
     }
 
     /// Create a kube::Client from the current configuration.
-    pub fn client(&self) -> kclient::Result<kclient::Client> {
-        let config = self.config.clone();
-        kclient::Client::try_from(config)
+    pub fn client(&self) -> &kclient::Client {
+        &self.client
     }
 
     /// Set the namespace for the Kubeapi instance.
@@ -117,6 +122,19 @@ impl Kubeapi {
         if self.debug {
             info!("{err:?}");
         }
+    }
+}
+
+impl fmt::Debug for Kubectl {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Kubeapi")
+            .field("client", &"kube::Client")
+            .field("config", &self.config)
+            .field("kubeconfig", &self.kubeconfig)
+            .field("namespace", &self.namespace)
+            .field("options", &self.options)
+            .field("debug", &self.debug)
+            .finish()
     }
 }
 
